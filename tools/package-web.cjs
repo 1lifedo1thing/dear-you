@@ -13,4 +13,4 @@ for(const file of files){
   offset+=local.length+name.length+compressed.length;
 }
 const directory=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
-fs.mkdirSync(release,{recursive:true});const output=path.join(release,'DearYou-website.zip');fs.writeFileSync(output,Buffer.concat([...locals,directory,end]));console.log(JSON.stringify({output,bytes:fs.statSync(output).size,files}));
+fs.mkdirSync(release,{recursive:true});const output=path.join(release,'DearYou-website.zip');fs.writeFileSync(output,Buffer.concat([...locals,directory,end]));const downloads=path.join(root,'downloads');fs.mkdirSync(downloads,{recursive:true});fs.copyFileSync(output,path.join(downloads,'DearYou-website.zip'));console.log(JSON.stringify({output,bytes:fs.statSync(output).size,files}));

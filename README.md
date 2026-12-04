@@ -23,7 +23,7 @@ A customizable Christmas card and WebGL particle tree, made to keep and share.
 
 这是一个纯静态网站，部署后使用电脑或手机浏览器访问你的网站地址即可，无需账号、后端或数据库。
 
-**直接部署**：从 [Releases](https://github.com/SteinaGate/dear-you/releases) 下载 DearYou-website.zip，解压后将里面的 index.html、tree.html 和许可文件上传到静态网站空间。index.html 是完整编辑器入口，tree.html 是独立圣诞树编辑器；可以放在网站根目录或子目录中。
+**直接部署**：[下载网页部署包](https://github.com/SteinaGate/dear-you/raw/refs/heads/main/downloads/DearYou-website.zip)，解压后将里面的 index.html、tree.html 和许可文件上传到静态网站空间。index.html 是完整编辑器入口，tree.html 是独立圣诞树编辑器；可以放在网站根目录或子目录中。
 
 **从源码构建**：下载或克隆源码，在项目目录中运行以下命令。构建需要 Node.js 22 或更高版本，首次安装依赖需要联网。
 
@@ -40,7 +40,7 @@ npm run build
 npm run package:web
 ~~~
 
-输出为 release/DearYou-website.zip。
+输出为 release/DearYou-website.zip，并同步更新 downloads/ 中的部署包。
 
 ## 本地预览
 
