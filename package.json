@@ -1,13 +1,13 @@
 {
   "name": "dear-you",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
     "start": "node server.cjs",
-    "package:toy": "python tools/package-toy.py",
     "check:mobile": "node qa/verify-mobile-card.cjs",
-    "check:compatibility": "node qa/verify-compatibility.cjs"
+    "package:web": "node tools/package-web.cjs",
+    "check:web": "node qa/verify-standalone.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

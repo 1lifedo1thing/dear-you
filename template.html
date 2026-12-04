@@ -1,25 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="description" content="可编辑、可离线赠送的圣诞树与纸雕贺卡。"><title>冬日来信</title><style>/* INLINE_STYLE */</style></head>
 <body data-scene="tree">
-<section id="support-gate" class="support-gate" aria-labelledby="support-title" hidden>
-  <div class="support-content">
-    <p class="support-wordmark">Dear You · 冬日来信</p>
-    <h1 id="support-title">开启这份冬日心意</h1>
-    <p class="support-intro">登录 B站，完成四连后开启。</p>
-    <div class="support-account"><img id="support-avatar" alt="" width="40" height="40" hidden><div><p id="support-nickname">登录 B站账号</p><span id="support-account-note">使用 B站官方登录与验证</span></div></div>
-    <div class="support-progress"><span>支持作者</span><span id="support-count" aria-live="polite">0/4</span></div>
-    <ul class="support-actions">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 21v-2a6.5 6.5 0 0 1 11-4.7M18 12v8m-4-4h8"/></svg><span>关注作者<small>GateTiou</small></span><button data-support-action="follow">去关注</button></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4-7c2 0 3 1 2 4l-1 3h5a2 2 0 0 1 2 2l-2 8H8zm-5 0h5v10H3z"/></svg><span>点赞视频<small>让更多人看到这份心意</small></span><button data-support-action="like">去点赞</button></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h8m-8 4h8m-4-4v9"/></svg><span>投币支持<small>支持这份作品继续生长</small></span><button data-support-action="coin">去投币</button></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg><span>收藏视频<small>下次再来，也能找到</small></span><button data-support-action="favorite">去收藏</button></li>
-    </ul>
-    <p id="support-status" class="support-status" role="status" aria-live="polite">正在连接 B站…</p>
-    <button id="support-verify" class="support-primary" disabled>正在连接 B站…</button>
-    <a id="support-login-link" class="support-login-link" href="https://passport.bilibili.com/login" target="_blank" rel="noopener noreferrer" hidden>前往 B站登录</a>
-    <p class="support-note">已完成过的四连，直接验证即可。</p>
-  </div>
-</section>
 <header class="masthead"><span class="wordmark">冬日来信</span><div class="top-actions"><button id="replay-btn">重播</button><button id="pause-btn" aria-pressed="false">暂停</button><button id="photos-btn" hidden>照片</button><button id="sound-btn" aria-pressed="false">声音</button><button id="preview-btn">预览</button><button id="exit-preview" hidden>返回编辑</button><button id="clear-screen-btn" aria-pressed="false" title="隐藏操作界面，电脑按 Esc，手机轻点屏幕恢复">清屏</button></div></header>
 <main class="exhibition">
   <section id="envelope-scene" class="envelope-scene" aria-label="火漆信封" hidden><canvas aria-hidden="true"></canvas><button id="seal-open" aria-label="点一下火漆，拆开这封信" disabled></button><p id="envelope-hint" role="status">正在取信…</p></section><div id="gift-transition" class="gift-transition" aria-hidden="true" hidden></div>
@@ -48,7 +29,7 @@
 </div><div class="editor-footer"><span id="save-status" role="status">已保存在本机</span><button id="credits-btn">使用说明</button></div></aside>
 <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" hidden>撤销</button></div>
 <dialog id="photo-dialog" class="photo-dialog"><button id="photo-close" class="dialog-close">关闭</button><img id="full-photo" alt=""><p id="full-caption"></p><div class="photo-navigation"><button id="photo-prev">上一张</button><span id="photo-position" aria-live="polite"></span><button id="photo-next">下一张</button></div></dialog>
-<dialog id="credits-dialog" class="credits-dialog"><div class="dialog-heading"><h2>使用与保存</h2><button id="credits-close">关闭</button></div><p>“赠送版”保留这张卡片、圣诞树与照片，对方用浏览器打开即可查看。</p><p>“可编辑副本”保留编辑器，方便以后继续修改。“树的样式”只保存树的参数，便于收藏和复用。</p><p>赠送版和可编辑副本请在电脑浏览器中保存。手机可直接保存图片。</p><p>编辑器会尝试保存本机草稿。长期保留请下载文件。</p><details><summary>文件许可</summary><pre id="license-text"></pre></details></dialog>
+<dialog id="credits-dialog" class="credits-dialog"><div class="dialog-heading"><h2>使用与保存</h2><button id="credits-close">关闭</button></div><p>“赠送版”保留这张卡片、圣诞树与照片，对方用浏览器打开即可查看。</p><p>“可编辑副本”保留编辑器，方便以后继续修改。“树的样式”只保存树的参数，便于收藏和复用。</p><p>赠送版、可编辑副本和图片都使用浏览器下载。手机若打开文件预览，可使用浏览器提供的保存选项。</p><p>编辑器会尝试保存本机草稿。长期保留请下载文件。</p><details><summary>文件许可</summary><pre id="license-text"></pre></details></dialog>
 <noscript>请在浏览器中启用 JavaScript 后打开。</noscript>
 <script id="card-data" type="application/json">{"version":2,"mode":"editor","draftId":"winter-letter-v6","state":null}</script><script id="license-data" type="application/json">"INLINE_NOTICES"</script><script id="art-data" type="application/json">"INLINE_ART"</script><script>/* INLINE_CORE */</script><script>/* INLINE_SCENE */</script><script>/* INLINE_GPU */</script><script>/* INLINE_APP */</script>
 </body></html>

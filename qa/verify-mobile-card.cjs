@@ -35,14 +35,14 @@ const settle=page=>page.eval('new Promise(resolve=>setTimeout(resolve,650))');
   await p.send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});await p.click('#editor-close');await settle(p);const desktop=await metrics();assert.equal(desktop.card.mobileFraming,false);assert.equal(desktop.card.pixelRatio,2);checks.push({mode:'desktop retains original frame and sample limits',pixelRatio:desktop.card.pixelRatio});
   p.close();p=await b.newPage('about:blank',390,844);await p.send('Network.disable');
   await p.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
-  await p.send('Network.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36 BiliDroid/9.21.0'});
-  await p.send('Page.addScriptToEvaluateOnNewDocument',{source:`window.toy={isSupport:async()=>true,saveImageToAlbum:async()=>({}),getContainerState:async()=>({viewport:{width:390,height:760},safeArea:{top:40,bottom:44},immersive:true}),onContainerChange:()=>()=>{}};`});
+  await p.send('Network.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36'});
+  await p.send('Page.addScriptToEvaluateOnNewDocument',{source:`const viewport=new EventTarget();Object.assign(viewport,{width:390,height:760,offsetTop:40,offsetLeft:0,scale:1});Object.defineProperty(window,'visualViewport',{configurable:true,value:viewport});`});
   await p.navigate(pathToFileURL(source).href);await p.click('#edit-btn');await p.click('#tab-card');await p.wait('WinterLetter.getStats().cardRender.ready',25000);await settle(p);
-  const native=await metrics();assert(native.header.y>=40);assert(native.card.presentation.y>=native.header.bottom-1);assert(native.card.presentation.y+native.card.presentation.height<native.editor.y);checks.push({mode:'native safe areas reserve header and card space',hostCallbackMocked:true,card:native.card.presentation,header:native.header});
+  const native=await metrics();assert(native.header.y>=40);assert(native.card.presentation.y>=native.header.bottom-1);assert(native.card.presentation.y+native.card.presentation.height<native.editor.y);checks.push({mode:'browser visual viewport reserves header and card space',visualViewportMocked:true,card:native.card.presentation,header:native.header});
   await p.click('#editor-close');await settle(p);
   await p.click('#preview-btn');await p.wait('WinterLetter.getStats().giftFlow.envelope?.ready',25000);await p.click('#seal-open');await p.wait('WinterLetter.getStats().giftFlow.stage==="reading"',15000);
   assert.equal(await p.eval('WinterLetter.getStats().cardRender.mobileFraming'),false);await p.click('#open-btn');await p.wait('WinterLetter.getStats().giftFlow.stage==="tree"',15000);checks.push({mode:'full animated envelope to card to particle bridge to tree retains original gift framing'});
   const errors=p.events.filter(e=>e.method==='Runtime.exceptionThrown');assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify({checks,errors,realBilibiliDeviceTested:false},null,2));console.log(JSON.stringify({checks:checks.length,errors:0,realBilibiliDeviceTested:false}));
+  fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify({checks,errors,realMobileDeviceTested:false},null,2));console.log(JSON.stringify({checks:checks.length,errors:0,realMobileDeviceTested:false}));
  }finally{p?.close();await b.close();}
 })().catch(error=>{console.error(error.stack);process.exitCode=1;});

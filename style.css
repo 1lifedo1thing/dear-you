@@ -37,7 +37,7 @@ body[data-scene=tree]{background:#040306}
 :root{--z-preview:17}.preview-mode .masthead,.gift-mode .masthead{z-index:var(--z-preview)}.scene-presets .segments button{min-height:44px}.scene-presets .segments button[aria-pressed=true]{border-color:var(--muted);background:#9c77911a}
 .tree-masthead{justify-content:flex-end}#clear-screen-btn{min-width:44px}.clear-screen-mode :is(.masthead,.dock,.editor,.save-menu,.toast,.card-open-toggle,.begin-btn){visibility:hidden!important;pointer-events:none!important}
 @media(max-width:767px){body{overflow:hidden}.exhibition{min-height:0}}
-/* Position UI against the visible App viewport, including older WebViews. */
+/* Position UI against the visible browser viewport, including older WebViews. */
 .dock{bottom:var(--ui-dock-bottom,24px);transform:translate3d(-50%,0,0)}
 .save-menu{bottom:calc(var(--ui-dock-bottom,24px) + 64px);max-height:calc(var(--ui-visible-height,100vh) - 96px);overflow-y:auto}
 /* Toast stays top-anchored and content-sized; dock offsets must not stretch it. */
@@ -48,39 +48,6 @@ body[data-scene=tree]{background:#040306}
   .card-open-toggle{bottom:calc(var(--ui-dock-bottom,18px) + 86px)}
   .gift-running .card-open-toggle{bottom:calc(var(--ui-dock-bottom,18px) + 14px)}
 }
-/* Quiet, platform-verified entry. Offline letters do not use this gate. */
-:root{--z-support:40}
-[data-support-required] :is(.masthead,.exhibition,.dock,.editor,.save-menu,.toast){visibility:hidden!important;pointer-events:none!important}
-[data-support-required] #support-gate{display:flex!important}
-.support-gate{position:fixed;z-index:var(--z-support);top:var(--ui-visible-top,0);left:0;width:100%;height:var(--ui-visible-height,100vh);overflow-y:auto;overscroll-behavior:contain;display:flex;align-items:flex-start;justify-content:center;background:#080a0e;color:#e9e4eb;padding:40px 24px 28px}
-.support-content{width:100%;max-width:400px;margin:auto 0}
-.support-wordmark{font-size:12px;letter-spacing:.05em;color:#b6acbc;margin:0 0 32px}
-.support-gate h1{font-size:26px;line-height:1.4;font-weight:400;letter-spacing:.04em;margin:0 0 10px;text-wrap:balance}
-.support-intro{font-size:13px;color:#b6acbc;margin:0 0 28px}
-.support-account{display:flex;align-items:center;gap:12px;padding-bottom:24px}
-.support-account img{flex:none;border-radius:50%;object-fit:cover}
-.support-account p{font-size:14px;margin:0 0 2px}
-.support-account span{font-size:11px;color:#aaa1b0}
-.support-progress{display:flex;justify-content:space-between;font-size:12px;color:#b6acbc;padding:0 0 10px;border-bottom:1px solid #e9e4eb26}
-#support-count{font-variant-numeric:tabular-nums;color:#e9dbe5}
-.support-actions{list-style:none;padding:0;margin:0}
-.support-actions li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #e9e4eb1c}
-.support-actions svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;color:#d2c5d6}
-.support-actions li>span{flex:1;min-width:0;font-size:14px}
-.support-actions small{display:block;font-size:11px;color:#aaa1b0;margin-top:2px}
-.support-actions button{flex:none;min-width:70px;padding:7px 10px;border:1px solid #d9cddd45;border-radius:5px;font-size:12px;color:#e4d9e8}
-.support-actions button:hover:not(:disabled){background:#e9e4eb12}
-.support-actions button[data-done=true]{border-color:transparent;color:#b1c7be;opacity:1;cursor:default}
-.support-status{font-size:12px;line-height:1.7;color:#c5b9cd;min-height:41px;margin:19px 0 12px}
-.support-status[data-error=true]{color:#f0bac1}
-.support-primary{width:100%;min-height:48px;background:#e8dfe9;color:#24202a;font-size:14px;border-radius:5px}
-.support-primary:hover:not(:disabled){background:#f3edf4}
-.support-primary:disabled{opacity:.65}
-.support-note{font-size:11px;color:#aaa1b0;text-align:center;margin:14px 0 0}
-.support-login-link{display:block;text-align:center;color:#ddd1e2;font-size:12px;line-height:44px;text-underline-offset:4px}
-.support-gate :focus-visible{outline:2px solid #d6b9d2;outline-offset:4px}
-@media(max-width:767px){.support-gate{padding:28px 26px 24px}.support-wordmark{margin-bottom:24px}.support-gate h1{font-size:24px}.support-intro{margin-bottom:24px}}
-@media(max-height:680px){.support-gate{padding-top:22px}.support-wordmark{margin-bottom:18px}.support-account{padding-bottom:16px}.support-actions li{padding:9px 0}.support-intro{margin-bottom:18px}.support-status{margin-top:14px}}
 /* On phones, keep a distinct card stage between the header and the tools.
    The envelope and paper-to-tree bridge retain their full-screen stage. */
 @media(max-width:767px){

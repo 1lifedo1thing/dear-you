@@ -5,4 +5,3 @@ export {GiftFlow} from './gift-flow.js';
 export {ClearScreen} from './clear-screen.js';
 export {FileSave} from './file-save.js';
 export {ViewportLayout} from './viewport.js';
-export {SupportGate} from './support-gate.js';

@@ -55,7 +55,10 @@ const treeCSS=css.replace(/@font-face\{font-family:LetterHand;[^}]*\}/g,'').repl
 const treeHTML=fs.readFileSync(path.join(here,'tree-reference.html'),'utf8').replace('/* INLINE_STYLE */',()=>css.replace('INLINE_FONT',font)).replace('<!-- INLINE_SCENE_CONTROLS -->',()=>sceneControls).replace('/* INLINE_CORE */',()=>core).replace('/* INLINE_NATIVE */',()=>native.replace(/<\/script/gi,'<\\/script')).replace('/* INLINE_STUDIO */',()=>studio).replace('"INLINE_NOTICES"',()=>safe(notices));
 fs.writeFileSync(path.join(root,'圣诞树-独立版.html'),authored(treeHTML));
 console.log(`Built 圣诞树-独立版.html: ${(Buffer.byteLength(treeHTML)/1024).toFixed(1)} KB`);
-const compatibility=require('esbuild').buildSync({entryPoints:[path.join(here,'compatibility.js')],bundle:true,format:'iife',minify:true,legalComments:'none',write:false,target:'es2022'}).outputFiles[0].text;
-const compatibilityHTML=fs.readFileSync(path.join(here,'compatibility.html'),'utf8').replace('/* INLINE_COMPAT */',()=>compatibility.replace(/<\/script/gi,'<\\/script'));
-fs.mkdirSync(path.join(root,'发布资料'),{recursive:true});
-fs.writeFileSync(path.join(root,'发布资料','B站兼容检查.html'),compatibilityHTML);
+
+const site = path.join(here, 'dist');
+fs.mkdirSync(site,{recursive:true});
+fs.copyFileSync(releaseFile,path.join(site,'index.html'));
+fs.copyFileSync(path.join(root,'圣诞树-独立版.html'),path.join(site,'tree.html'));
+for(const file of ['LICENSE','THIRD_PARTY_NOTICES.txt'])fs.copyFileSync(path.join(here,file),path.join(site,file));
+console.log('Built standalone website: dist/index.html and dist/tree.html');
