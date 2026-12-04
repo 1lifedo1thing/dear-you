@@ -1,0 +1,19 @@
+{
+  "name": "dear-you",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node server.cjs",
+    "package:toy": "python tools/package-toy.py",
+    "check:mobile": "node qa/verify-mobile-card.cjs",
+    "check:compatibility": "node qa/verify-compatibility.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "description": "Dear You · 冬日来信 — customizable Christmas cards and a WebGL particle tree",
+  "engines": {
+    "node": ">=22"
+  }
+}

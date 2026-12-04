@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>冬日来信 · B站兼容检查</title>
+<style>
+:root{font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark;background:#080a0e;color:#e9e4eb}*{box-sizing:border-box}body{margin:0;padding:calc(28px + var(--native-top,0px)) 24px calc(28px + var(--native-bottom,0px))}main{max-width:560px;margin:auto}.wordmark{font-size:12px;color:#b6acbc;margin:0 0 28px}h1{font-size:24px;line-height:1.4;font-weight:400;margin:0 0 12px}p{margin:0 0 22px;font-size:13px;color:#b6acbc}a{color:#e4d9e8;text-underline-offset:4px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}button{font:inherit;font-size:13px;min-height:44px;border:1px solid #d9cddd45;border-radius:5px;padding:10px 16px;background:transparent;color:inherit;cursor:pointer}button:hover:not(:disabled){background:#e9e4eb12}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #d6b9d2;outline-offset:4px}#compat-copy{background:#e8dfe9;color:#24202a}#compat-status{min-height:66px;color:#d2c5d6}label{display:block;font-size:12px;margin:24px 0 8px;color:#b6acbc}textarea{display:block;width:100%;height:280px;max-height:45vh;border:1px solid #e9e4eb26;border-radius:5px;padding:14px;background:#111219;color:#d2c5d6;font:11px/1.65 monospace;resize:vertical}.note{font-size:11px;margin-top:14px}.back{display:inline-block;font-size:12px;line-height:44px}
+</style></head><body><main>
+<p class="wordmark">Dear You · 冬日来信</p><h1>B站互动栏兼容检查</h1>
+<p>用于检查 B站自带的评论、收藏和点赞栏。请在出现问题的那台手机里，从 B站打开本页。</p>
+<p id="compat-status" role="status" aria-live="polite">正在检查…</p>
+<div class="actions"><button id="compat-refresh">重新检查</button><button id="compat-restore" disabled>尝试恢复普通显示</button><button id="compat-copy">复制兼容信息</button></div>
+<label for="compat-report">设备与容器信息</label><textarea id="compat-report" readonly spellcheck="false" aria-label="设备与B站容器兼容信息"></textarea>
+<p class="note">这里仅读取客户端能力和显示状态，无需账号授权。模式切换成功与互动栏实际出现需要分别确认。</p>
+<a class="back" href="index.html">返回冬日来信</a>
+</main><script>/* INLINE_COMPAT */</script></body></html>
