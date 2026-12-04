@@ -8,6 +8,8 @@ A customizable Christmas card and WebGL particle tree, made to keep and share.
 
 ![银蓝落雪场景](docs/images/cover.png)
 
+[在线体验（B站 Toy）](https://www.bilibili.com/toy/ODVlZ13grtV5rQkb/index.html)
+
 ## 可以做什么
 
 - **写一张贺卡**：四套纸雕封面，编辑收件人、标题、正文、落款和日期。
