@@ -2,6 +2,7 @@
  'use strict';
  const C=WinterCore,$=id=>document.getElementById(id),sourceHTML='<!doctype html>\n'+document.documentElement.outerHTML;
  const fileSave=new WinterTreeNative.FileSave();
+ const colorPicker=new WinterTreeNative.ColorPicker();
  const viewport=new WinterTreeNative.ViewportLayout();
  let seed={};try{seed=JSON.parse($('scene-data').textContent);}catch{}
  let state=C.normalize(seed.state),tree,editorOpen=false,timer,toastTimer;
@@ -10,7 +11,7 @@
  function notice(message){clearTimeout(toastTimer);$('toast-text').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
  function persist(){clearTimeout(timer);$('save-status').textContent='正在保存';timer=setTimeout(()=>{try{localStorage.setItem(key,JSON.stringify(state));$('save-status').textContent='已保存在本机';}catch{$('save-status').textContent='请下载 HTML 保存';}},350);}
  function format(name){const value=state[name];if(['treeScale','particleSize','particleSpeed','galaxySpeed','sceneZoom'].includes(name))return(value/100).toFixed(2)+'×';if(name==='sceneTilt')return Math.round(value*180/Math.PI/100)+'°';if(name==='particleWind')return value===0?'无风':(value<0?'向左 ':'向右 ')+Math.abs(value)+'%';return value+'%';}
- function fields(){for(const e of document.querySelectorAll('[data-field]')){if(e.type==='checkbox')e.checked=state[e.dataset.field];else e.value=state[e.dataset.field];}for(const e of document.querySelectorAll('output[id$="-value"]'))e.value=format(e.id.slice(0,-6));for(const b of document.querySelectorAll('[data-scene-preset]'))b.setAttribute('aria-pressed',String(C.currentScenePreset(state)===b.dataset.scenePreset));}
+ function fields(){for(const e of document.querySelectorAll('[data-field]')){if(e.type==='checkbox')e.checked=state[e.dataset.field];else e.value=state[e.dataset.field];}colorPicker.sync();for(const e of document.querySelectorAll('output[id$="-value"]'))e.value=format(e.id.slice(0,-6));for(const b of document.querySelectorAll('[data-scene-preset]'))b.setAttribute('aria-pressed',String(C.currentScenePreset(state)===b.dataset.scenePreset));}
  function changed(){state=C.normalize(state);tree.update();fields();persist();}
  function setEditor(value){editorOpen=value;$('editor').hidden=!value;document.body.classList.toggle('editing',value);$('edit-btn').setAttribute('aria-expanded',String(value));requestAnimationFrame(()=>tree.resize());}
  const clearScreen=new WinterTreeNative.ClearScreen(()=>{setEditor(false);if($('save-menu').matches(':popover-open'))$('save-menu').hidePopover();});

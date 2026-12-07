@@ -6,6 +6,7 @@
     "build": "node build.cjs",
     "start": "node server.cjs",
     "check:mobile": "node qa/verify-mobile-card.cjs",
+    "check:colors": "node qa/verify-colors.cjs",
     "package:web": "node tools/package-web.cjs",
     "check:web": "node qa/verify-standalone.cjs"
   },

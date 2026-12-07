@@ -16,6 +16,7 @@
   const musicChoiceKey=storageKey+':music-choice';
   if(!gift){state.music=typeof seed.musicPreference==='boolean'?seed.musicPreference:C.defaults.music;try{const choice=localStorage.getItem(musicChoiceKey);if(choice==='on'||choice==='off')state.music=choice==='on';}catch{}}
   const fileSave=new WinterGL.FileSave();
+  const colorPicker=new WinterGL.ColorPicker();
   const viewport=new WinterGL.ViewportLayout();
   let tree,cardHost,giftFlow;
   try{tree=new WinterGL.Tree($('tree-canvas'),()=>state,progress,showPhoto);}catch(error){const old=$('tree-canvas'),fresh=old.cloneNode();old.replaceWith(fresh);tree=new WinterTree(fresh,()=>state,progress,showPhoto);}
@@ -32,7 +33,7 @@
   function notice(text,undo){clearTimeout(toastTimer);$('toast-text').textContent=text;$('toast').hidden=false;$('toast-undo').hidden=!undo;undoAction=undo;toastTimer=setTimeout(()=>{$('toast').hidden=true;undoAction=null;},undo?8000:3800);}
   $('toast-undo').onclick=()=>{const f=undoAction;$('toast').hidden=true;undoAction=null;if(f)f();};
   function saveSoon(){if(gift)return;clearTimeout(saveTimer);$('save-status').textContent='正在保存';saveTimer=setTimeout(()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));storageProblem=false;$('save-status').textContent='已保存在本机';}catch{storageProblem=true;$('save-status').textContent='请下载可编辑副本';}},450);}
-  function fillFields(){for(const el of document.querySelectorAll('[data-field]')){const key=el.dataset.field;if(el.type==='checkbox')el.checked=state[key];else el.value=state[key];}syncText();}
+  function fillFields(){for(const el of document.querySelectorAll('[data-field]')){const key=el.dataset.field;if(el.type==='checkbox')el.checked=state[key];else el.value=state[key];}colorPicker.sync();syncText();}
   function syncText(){
     $('cover-title').textContent=state.title;$('cover-recipient').textContent=state.recipient;
     $('letter-to').textContent=state.recipient?'亲爱的'+state.recipient+'：':'给你：';$('letter-title').textContent=state.title;$('letter-message').textContent=state.message;$('letter-sender').textContent=state.sender;$('letter-date').textContent=state.date.replaceAll('-','.');$('letter-date').dateTime=state.date;
