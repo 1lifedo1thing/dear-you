@@ -95,3 +95,20 @@ body[data-scene=tree]{background:#040306}
 }
 
 .letter-content,.cover-copy h2{font-family:LetterHand,"Kaiti SC","STKaiti",cursive}
+
+/* Keep photo captions and controls subordinate to the photograph. Reserve
+   their space explicitly so the viewer never crops its navigation. */
+.photo-dialog{width:min(720px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(var(--ui-visible-height,100vh) - 32px);padding:16px 20px 12px;overflow:hidden;font:400 13px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-align:center;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.photo-dialog[open]{display:flex;flex-direction:column;gap:6px}
+.photo-dialog-header{display:flex;justify-content:flex-end;flex:none;min-height:44px}
+.photo-dialog .dialog-close{margin:0;padding:8px 12px;min-width:44px;min-height:44px;font:inherit;font-size:12px;color:#625e65}
+.photo-view{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;margin:0}
+.photo-dialog .photo-view img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--ui-visible-height,100vh) - 224px);object-fit:contain;margin:0 auto}
+.photo-caption{margin:0;max-width:46ch;font:inherit;font-size:13px;line-height:1.6;letter-spacing:.02em;color:#625e65;overflow-wrap:anywhere}
+.photo-caption:empty{display:none}
+.photo-dialog .photo-navigation{display:flex;flex:none;align-items:center;justify-content:center;gap:16px;min-height:44px;font:inherit;font-size:12px;color:#625e65}
+.photo-dialog .photo-navigation button{min-width:68px;min-height:44px;padding:8px 12px;font:inherit}
+.photo-dialog #photo-position{min-width:40px;font-variant-numeric:tabular-nums}
+.photo-dialog button:focus-visible{outline:2px solid #9c7791;outline-offset:-2px;border-radius:3px}
+.upload-zone input{height:100%}
+@media(max-width:767px){.photo-dialog{padding:8px 12px}.photo-dialog .photo-view img{max-height:calc(var(--ui-visible-height,100vh) - 208px)}.photo-caption{font-size:12px}.photo-dialog .photo-navigation{gap:12px}}

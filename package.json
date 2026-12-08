@@ -8,7 +8,8 @@
     "check:mobile": "node qa/verify-mobile-card.cjs",
     "check:colors": "node qa/verify-colors.cjs",
     "package:web": "node tools/package-web.cjs",
-    "check:web": "node qa/verify-standalone.cjs"
+    "check:web": "node qa/verify-standalone.cjs",
+    "check:photos": "node qa/verify-photos.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
